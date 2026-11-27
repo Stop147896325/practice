@@ -1,0 +1,62 @@
+def add (a,b):
+    return a+b
+
+def sub (a,b):
+    return a-b
+
+def mul (a,b):
+    return a*b
+
+def calc(a,b,oper):
+    return oper(a,b)
+
+print(calc(1,2,mul))
+
+c=lambda a,b,c : a+b+c
+print(c(1,2,3))
+
+d=lambda :print("-----------")
+
+list1=[2,1,3]
+list1.sort()
+print(list1)
+
+def function (n):
+    if n>0:
+        c=n*(n-1)
+        n=n-2
+    return c
+
+print(function(100))
+
+
+def function(n):
+    if n==1:
+        return 1
+    else:
+        return n*function(n-1)
+
+print(function(7))
+
+def calc_order_cost(*args,coupon,score,express):
+
+    # for i in args:
+    #     a=int(i[1])
+    #     b=int(i[2])
+    #     mot=a*b
+    #     total=mot+total
+    # return total
+
+    total_price=[i[1]*i[2] for i in args]
+    total_cost=sum(total_price)
+
+    if total_cost>=5000 and coupon<=total_cost:
+        total_cost=total_cost-coupon
+
+    if total_cost>=5000 and score//100<=total_cost:
+        total_cost=total_cost-(score//100)
+
+    total_cost=total_cost+express
+    return total_cost
+
+print(calc_order_cost(("键盘",600,3),("食物",2000,3),coupon=1000,score=3000,express=4))
