@@ -1,0 +1,26 @@
+#导入模块
+
+##导入整个模块
+import random
+for i in range(3):
+    print(random.randint(1,100))
+
+##别名导入
+import random as rd
+for i in range(3):
+    print(rd.randint(1,100))
+
+##导入模块中的特定功能
+from random import randint
+for i in range(3):
+    print(randint(1,100))
+
+##导入模块中的特定功能,加入别名
+from random import randint as r
+for i in range(3):
+    print(r(1,100))
+
+##导入所有功能
+from random import *
+for i in range(3):
+    print(randint(1,100))
