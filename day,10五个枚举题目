@@ -1,0 +1,141 @@
+
+#-----------------题目一
+# count=0
+# list_year=[]
+# for m in range(1,6):
+#   a=input()
+#   list_year.append(a)
+#
+# for i in list_year:
+#   if i[0]==i[2] and int(i[1])==int(i[3])-1 :
+#     count=count+1
+# print(count)
+
+
+
+#-----------------题目二
+#解法一
+# number=input()
+# count=0
+# for i in range(1,int(number)+1):
+#   length=len(str(i))
+#   for h in str(i):
+#     if length%2==0 and length!=1:
+#       if int(h)%2==0:
+#         length=length-1
+#         continue
+#       else:
+#         break
+#     elif length%2!=0 and length!=1:
+#       if int(h)%2 != 0 :
+#         length=length-1
+#         continue
+#       else:
+#         break
+#     else:
+#       if int(h)%2 != 0 :
+#         count=count+1
+#       else :
+#         break
+# print(count)
+
+# 解法二
+# number=int(input())
+# count=0
+#
+# for i in range(1,number+1):
+#   b=1
+#   while i >0 and i%2==b:
+#     b=b^1
+#     i=i//10
+#   if i==0:
+#     count=count+1
+# print(count)
+
+#-----------------题目三
+#import datetime
+# race=0
+# date01=datetime.date(2000,1,1)
+# date02=datetime.date(2020,10,1)
+# day=datetime.timedelta(days=1)
+# print(date01.weekday())
+# while date01<=date02:
+#   if date01.weekday()==0 or date01.day==1:
+#     race=race+2
+#   else:
+#     race=race+1
+#   date01=date01+day
+# print(race)
+#已记录知识点
+
+#-----------------题目四
+#解法一
+# count=0
+# for i in range(1,1000000):
+#   second=str(bin(i))[2:]
+#   eight=str(oct(i))[2:]
+#   sixteen=str(hex(i))[2:]
+#   list1=[ord(n)-48 for n in str(i)]
+#   list2=[ord(n)-48 for n in second]
+#   list3=[ord(n)-48 for n in eight]
+#   list4=[int(n,16) for n in sixteen]
+#   if i %sum(list1)==0 and i%sum(list2)==0 and i%sum(list3)==0 and i%sum(list4)==0:
+#     count=count+1
+#     if count==2023:
+#       print(i)
+#       break
+# print
+
+
+#解法二
+# def check(n,mod):
+#     x=n
+#     ans=0
+#     while x>0:
+#         ans+=x%mod
+#         x//=mod
+#     return n%ans==0
+#
+# cnt=0
+# i=1
+# while True:
+#     if check(i,2) and check(i,8) and check(i,10) and check(i,16) :
+#         cnt+=1
+#     if cnt==2023:
+#         print(i)
+#         break
+#     i+=1
+
+#-----------------题目五
+# list1=[]
+# set1=set()
+# for x in range(0,2):
+#     for y in range(0,3):
+#         a=(x,y)
+#         list1.append(a)
+# for point1 in list1:
+#     for point2 in list1:
+#         if point1[1]==point2[1] and point1[0]==point2[0]:
+#             break
+#         if point1[0]!=point2[0]:
+#             k=(point1[1]-point2[1])/(point1[0]-point2[0])
+#             k=k+0.0
+#             b=point1[1]-k*point1[0]
+#             line=f"y={k:.1f}x+{b:.1f}"
+#         else:
+#             line=f"x={point1[0]:.1f}"
+#         set1.add(line)
+#
+# print(set1)
+# print(len(set1))
+
+#-----------------题目六
+# import math
+# 
+# count=0
+# for m in range(1,2021):
+#   for n in range(1,2021):
+#     if math.gcd(m,n)==1:
+#       count+=1
+# 
+# print(count)
